@@ -14,9 +14,12 @@ class CalculatorRowColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    //debugPaintSizeEnabled = true;
+
+    // final screenSize = MediaQuery.of(context).size;
+
+    // debugPaintSizeEnabled = true;
     return Container( 
-      color: Colors.teal, // TODO(you): Fix this color
+      color: Colors.black26, // TODO(you): Fix this color
       width: 550,
       height: 900,
       child: Column(
@@ -29,6 +32,14 @@ class CalculatorRowColumn extends StatelessWidget {
           ],
         ),
     );
+  //   return MaterialApp(
+  //   home: Scaffold(
+  //     backgroundColor: Colors.black,
+  //     body: Center(
+  //       child: _makeCircularButton(backgroundColor: _darkGreyBackgroundColor),
+  //     ),
+  //   ),
+  // );
   }
 
   _makeNumberDisplay(){
@@ -46,6 +57,14 @@ class CalculatorRowColumn extends StatelessWidget {
 
   _makeButtonRows(){
     // TODO(you): Generate a list of rows of buttons using _buttonSpecification.
+    return Container(
+      color: Colors.black26,
+      child: Column(
+          children: [
+            _makeNumberDisplay(),
+          ],
+        ),
+    );
   }
 
   Widget _makeButtonFromSpecificationEntry(entry){
@@ -65,20 +84,38 @@ class CalculatorRowColumn extends StatelessWidget {
 
   _makeExpandedButton(ElevatedButton button, int flex){
     // TODO(you): Fill this in per assignment spec
+    return Expanded(
+      flex: flex,
+      child: Center(
+        child: Container(
+          child: button,
+        ),
+      ),
+    );
   }
 
-  _makeCircularButton({required Widget child, required Color backgroundColor}){
+  makeCircularButton({required Widget child, required Color backgroundColor}){
      return ElevatedButton(
             onPressed: () {}, 
             // TODO(you): Fill this in per assignment spec
-            child: child, 
+            child: Center(
+              child: child
+              // child: const Text("1", style: TextStyle(fontSize: 16, color: Colors.white),),
+            ), 
+
+            style: ElevatedButton.styleFrom(
+              backgroundColor: backgroundColor,
+              alignment: Alignment.center,
+              shape: const CircleBorder(),
+              padding: EdgeInsets.all(35),
+              
+            ),
+
+            // fix the width and height
           );
   }
 
   _makeWideButton({required Widget child, required Color backgroundColor}){
     // TODO(you): Fill this in per assignment spec
   }
-
-
-
 }
