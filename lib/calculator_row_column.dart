@@ -5,7 +5,7 @@ class CalculatorRowColumn extends StatelessWidget {
   final Color _darkGreyBackgroundColor;
 
   final _buttonSpecification = [
-    ['AC', Icons.exposure, '%', '➗'],
+    ['AC', Icons.exposure, '%', '÷'],
     [7, 8, 9, 'x'],
     [4, 5, 6, '-'],
     [1, 2, 3, '+'],
@@ -19,27 +19,20 @@ class CalculatorRowColumn extends StatelessWidget {
 
     // debugPaintSizeEnabled = true;
     return Container( 
-      color: Colors.black26, // TODO(you): Fix this color
+      color: Colors.black, // TODO(you): Fix this color
       width: 550,
       height: 900,
       child: Column(
           children: [
             Container(
-              height: 50,
+              height: 125,
             ),
             _makeNumberDisplay(),
             _makeInputUIFromData(),
           ],
         ),
     );
-  //   return MaterialApp(
-  //   home: Scaffold(
-  //     backgroundColor: Colors.black,
-  //     body: Center(
-  //       child: _makeCircularButton(backgroundColor: _darkGreyBackgroundColor),
-  //     ),
-  //   ),
-  // );
+
   }
 
   _makeNumberDisplay(){
@@ -51,8 +44,17 @@ class CalculatorRowColumn extends StatelessWidget {
 
   _makeInputUIFromData(){
     return Column(
-        children: _makeButtonRows()
-      );
+      children: _buttonSpecification.map<Widget>((buttonRow) {
+        return SizedBox(
+          height: 85,
+          child: Row(
+              children: buttonRow.map<Widget>((element) {
+                return _makeButtonFromSpecificationEntry(element);
+              }).toList(),
+            ),
+        );
+      }).toList(),
+    );
   }
 
   _makeButtonRows(){
@@ -68,14 +70,98 @@ class CalculatorRowColumn extends StatelessWidget {
   }
 
   Widget _makeButtonFromSpecificationEntry(entry){
-    final rightColumnSymbols = ['➗', 'x', '-', '+', '='];
+    final rightColumnSymbols = ['÷', 'x', '-', '+', '='];
 
     if (entry is int){ // TODO(you): handle case where the entry is an int
-
-    } else if ( ... ){ // TODO(you): handle case where the entry is an IconData
-
-    } else if ( ... ){ // TODO(you): handle case where the entry is a String
-
+      if (entry == 0) {
+        return _makeExpandedButton(
+          // child:
+          _makeWideButton(
+            child: Text(
+              "${entry.toString()}",
+              style: const TextStyle(
+                fontSize: 36,
+                color: Colors.white,
+              ),
+            ), 
+            backgroundColor: Color.fromARGB(255, 51, 51, 51),
+          ),
+          // flex
+          2
+        );
+      } else {
+        return _makeExpandedButton(
+          _makeCircularButton(
+            child: Text(
+              "${entry.toString()}",
+              style: const TextStyle(
+                fontSize: 36,
+                color: Colors.white,
+              ),
+            ),
+            backgroundColor: Color.fromARGB(255, 51, 51, 51),
+          ),
+          1
+        );
+      }
+    } else if ( entry is IconData ){ // TODO(you): handle case where the entry is an IconData
+    // this is the plus-minus symbol
+      return _makeExpandedButton(
+        _makeCircularButton(
+          child: Icon(
+            entry,
+            size: 50,
+            color: Colors.black,
+          ),
+          backgroundColor: Color.fromARGB(255, 165, 165, 165),
+        ),
+        1
+      );
+    } else if ( entry is String ){ // TODO(you): handle case where the entry is a String
+      if (rightColumnSymbols.contains(entry)) {
+        return _makeExpandedButton(
+          _makeCircularButton(
+            child: Text(
+              "${entry.toString()}",
+              style: const TextStyle(
+                fontSize: 36,
+                color: Colors.white,
+              ),
+            ), 
+            backgroundColor: Color.fromARGB(255, 255, 158, 11),
+          ),
+          1
+        );
+      } else if (entry == ".") {
+        return _makeExpandedButton(
+          _makeCircularButton(
+            child: Text(
+              "${entry.toString()}",
+              style: const TextStyle(
+                fontSize: 36,
+                color: Colors.white,
+              ),
+            ), 
+            backgroundColor: Color.fromARGB(255, 51, 51, 51),
+          ),
+          1
+        );
+      } else {
+        // This is for "AC" and "%"
+        return _makeExpandedButton(
+        _makeCircularButton(
+          child: Text(
+              "${entry.toString()}",
+              style: const TextStyle(
+                fontSize: 36,
+                color: Colors.black,
+              ),
+            ),
+          backgroundColor: Color.fromARGB(255, 165, 165, 165),
+        ),
+        1
+      );
+      }
     } else { // This should never be used, but makes sure we always return a widget, even if our _buttonSpecification includes something we didn't anticipate
       return const Placeholder();
     }
@@ -94,7 +180,7 @@ class CalculatorRowColumn extends StatelessWidget {
     );
   }
 
-  makeCircularButton({required Widget child, required Color backgroundColor}){
+  _makeCircularButton({required Widget child, required Color backgroundColor}){
      return ElevatedButton(
             onPressed: () {}, 
             // TODO(you): Fill this in per assignment spec
@@ -107,8 +193,7 @@ class CalculatorRowColumn extends StatelessWidget {
               backgroundColor: backgroundColor,
               alignment: Alignment.center,
               shape: const CircleBorder(),
-              padding: EdgeInsets.all(35),
-              
+              padding: EdgeInsets.all(20),
             ),
 
             // fix the width and height
@@ -117,5 +202,19 @@ class CalculatorRowColumn extends StatelessWidget {
 
   _makeWideButton({required Widget child, required Color backgroundColor}){
     // TODO(you): Fill this in per assignment spec
+    return ElevatedButton(
+    onPressed: () {},
+    child: Align(
+      alignment: Alignment.centerLeft,
+      child: child,
+    ),
+     style: ElevatedButton.styleFrom(
+      backgroundColor: backgroundColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(40), 
+      ),
+      padding: EdgeInsets.only(left: 30),
+    ),
+  );
   }
 }
