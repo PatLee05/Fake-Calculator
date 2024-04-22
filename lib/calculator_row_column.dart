@@ -235,7 +235,21 @@ class CalculatorRowColumn extends StatelessWidget {
 
   _makeWideButton({required Widget child, required Color backgroundColor}){
     // TODO(you): Fill this in per assignment spec
-    return ElevatedButton(
+  //   return ElevatedButton(
+  //   onPressed: () {},
+  //   child: Align(
+  //     alignment: Alignment.centerLeft,
+  //     child: child,
+  //   ),
+  //    style: ElevatedButton.styleFrom(
+  //     backgroundColor: backgroundColor,
+  //     shape: RoundedRectangleBorder(
+  //       borderRadius: BorderRadius.circular(40), 
+  //     ),
+  //     padding: EdgeInsets.only(left: 30),
+  //   ),
+  // );
+  return ElevatedButton(
     onPressed: () {},
     child: Align(
       alignment: Alignment.centerLeft,
@@ -243,8 +257,8 @@ class CalculatorRowColumn extends StatelessWidget {
     ),
      style: ElevatedButton.styleFrom(
       backgroundColor: backgroundColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(40), 
+      shape: StadiumBorder(
+        side: BorderSide(width: 5),
       ),
       padding: EdgeInsets.only(left: 30),
     ),
