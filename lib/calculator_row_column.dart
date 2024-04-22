@@ -18,28 +18,34 @@ class CalculatorRowColumn extends StatelessWidget {
     // final screenSize = MediaQuery.of(context).size;
 
     // debugPaintSizeEnabled = true;
-    return Container( 
-      color: Colors.black, // TODO(you): Fix this color
-      width: 550,
-      height: 900,
-      child: Column(
-          children: [
-            Container(
-              height: 125,
+      return Container( 
+        color: Colors.black, // TODO(you): Fix this color
+        width: 550,
+        height: 900,
+          child: Column(
+              children: [
+                Container(
+                  height: 125,
+                ),
+                _makeNumberDisplay(),
+                _makeInputUIFromData(),
+              ],
             ),
-            _makeNumberDisplay(),
-            _makeInputUIFromData(),
-          ],
-        ),
-    );
-
+      );
   }
 
   _makeNumberDisplay(){
-    return const Align(
-      alignment: Alignment.centerRight, 
-      child: Text("42", style: TextStyle(fontSize: 64, color: Colors.white),)
-    );
+      return const Align(
+        alignment: Alignment.centerRight, 
+        child: Text(
+          '42', 
+          style: TextStyle(
+            fontSize: 64,
+            color: Colors.white,
+          ),
+          semanticsLabel: 'Number Display: 42',
+        )
+      );
   }
 
   _makeInputUIFromData(){
@@ -77,13 +83,14 @@ class CalculatorRowColumn extends StatelessWidget {
         return _makeExpandedButton(
           // child:
           _makeWideButton(
-            child: Text(
-              "${entry.toString()}",
-              style: const TextStyle(
-                fontSize: 36,
-                color: Colors.white,
-              ),
-            ), 
+              child: Text(
+                "${entry.toString()}",
+                style: const TextStyle(
+                  fontSize: 36,
+                  color: Colors.white,
+                ),
+                semanticsLabel: 'zero',
+              ), 
             backgroundColor: Color.fromARGB(255, 51, 51, 51),
           ),
           // flex
@@ -92,13 +99,13 @@ class CalculatorRowColumn extends StatelessWidget {
       } else {
         return _makeExpandedButton(
           _makeCircularButton(
-            child: Text(
-              "${entry.toString()}",
-              style: const TextStyle(
-                fontSize: 36,
-                color: Colors.white,
+              child: Text(
+                "${entry.toString()}",
+                style: const TextStyle(
+                  fontSize: 36,
+                  color: Colors.white,
+                ),
               ),
-            ),
             backgroundColor: Color.fromARGB(255, 51, 51, 51),
           ),
           1
@@ -108,10 +115,13 @@ class CalculatorRowColumn extends StatelessWidget {
     // this is the plus-minus symbol
       return _makeExpandedButton(
         _makeCircularButton(
-          child: Icon(
-            entry,
-            size: 50,
-            color: Colors.black,
+          child: Semantics(
+            label: 'negate',
+            child: Icon(
+              entry,
+              size: 50,
+              color: Colors.black,
+            ),
           ),
           backgroundColor: Color.fromARGB(255, 165, 165, 165),
         ),
@@ -119,44 +129,67 @@ class CalculatorRowColumn extends StatelessWidget {
       );
     } else if ( entry is String ){ // TODO(you): handle case where the entry is a String
       if (rightColumnSymbols.contains(entry)) {
+        String readableText = '';
+        if (entry == '+') {
+          readableText = 'add';
+        } else if (entry == '÷') {
+          readableText = 'divide';
+        } else if (entry == 'x') {
+          readableText = 'multiply';
+        } else if (entry == '-') {
+          readableText = 'subtract';
+        } else if (entry == '=') {
+          readableText = 'equals';
+        }
+        
         return _makeExpandedButton(
           _makeCircularButton(
-            child: Text(
-              "${entry.toString()}",
-              style: const TextStyle(
-                fontSize: 36,
-                color: Colors.white,
+              child: Text(
+                "${entry.toString()}",
+                style: const TextStyle(
+                  fontSize: 36,
+                  color: Colors.white,
+                ),
+                semanticsLabel: readableText,
               ),
-            ), 
             backgroundColor: Color.fromARGB(255, 255, 158, 11),
           ),
           1
         );
+
       } else if (entry == ".") {
         return _makeExpandedButton(
           _makeCircularButton(
-            child: Text(
-              "${entry.toString()}",
-              style: const TextStyle(
-                fontSize: 36,
-                color: Colors.white,
+              child: Text(
+                "${entry.toString()}",
+                style: const TextStyle(
+                  fontSize: 36,
+                  color: Colors.white,
+                ),
+                semanticsLabel: 'decimal point',
               ),
-            ), 
             backgroundColor: Color.fromARGB(255, 51, 51, 51),
           ),
           1
         );
       } else {
         // This is for "AC" and "%"
+        String readableText = '';
+        if (entry == 'AC') {
+          readableText = 'clear';
+        } else if (entry == '%') {
+          readableText = 'percent';
+        }
         return _makeExpandedButton(
         _makeCircularButton(
-          child: Text(
-              "${entry.toString()}",
-              style: const TextStyle(
-                fontSize: 36,
-                color: Colors.black,
+            child: Text(
+                "${entry.toString()}",
+                style: const TextStyle(
+                  fontSize: 36,
+                  color: Colors.black,
+                ),
+                semanticsLabel: readableText,
               ),
-            ),
           backgroundColor: Color.fromARGB(255, 165, 165, 165),
         ),
         1
