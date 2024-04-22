@@ -152,7 +152,7 @@ class CalculatorRowColumn extends StatelessWidget {
                 ),
                 semanticsLabel: readableText,
               ),
-            backgroundColor: Color.fromARGB(255, 255, 158, 11),
+            backgroundColor: Color.fromARGB(255, 214, 129, 0),
           ),
           1
         );
