@@ -15,8 +15,6 @@ class CalculatorRowColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    // final screenSize = MediaQuery.of(context).size;
-
     // debugPaintSizeEnabled = true;
       return Container( 
         color: Colors.black, // TODO(you): Fix this color
@@ -219,7 +217,6 @@ class CalculatorRowColumn extends StatelessWidget {
             // TODO(you): Fill this in per assignment spec
             child: Center(
               child: child
-              // child: const Text("1", style: TextStyle(fontSize: 16, color: Colors.white),),
             ), 
 
             style: ElevatedButton.styleFrom(
@@ -228,27 +225,11 @@ class CalculatorRowColumn extends StatelessWidget {
               shape: const CircleBorder(),
               padding: EdgeInsets.all(20),
             ),
-
-            // fix the width and height
           );
   }
 
   _makeWideButton({required Widget child, required Color backgroundColor}){
     // TODO(you): Fill this in per assignment spec
-  //   return ElevatedButton(
-  //   onPressed: () {},
-  //   child: Align(
-  //     alignment: Alignment.centerLeft,
-  //     child: child,
-  //   ),
-  //    style: ElevatedButton.styleFrom(
-  //     backgroundColor: backgroundColor,
-  //     shape: RoundedRectangleBorder(
-  //       borderRadius: BorderRadius.circular(40), 
-  //     ),
-  //     padding: EdgeInsets.only(left: 30),
-  //   ),
-  // );
   return ElevatedButton(
     onPressed: () {},
     child: Align(
